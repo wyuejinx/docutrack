@@ -7,33 +7,19 @@ import {
 } from 'react-native';
 import axios from 'axios';
 
-// Auto-detect PC LAN IP from Expo Go's Metro host URL, with current PC Wi-Fi IPv4 fallback
-const detectExpoHostIp = () => {
-  try {
-    const scriptURL = NativeModules?.SourceCode?.scriptURL;
-    if (scriptURL) {
-      const match = String(scriptURL).match(/^https?:\/\/([^:/]+)/i);
-      const host = match?.[1];
-      if (host && host !== 'localhost' && host !== '127.0.0.1' && /^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
-        return host;
-      }
-    }
-  } catch {
-    // Fallback below
-  }
-  return '192.168.68.108'; // Default PC Wi-Fi IPv4 (change if needed)
-};
+// Live deployed Laravel API server URL (works on any Wi-Fi or mobile data)
+const DEFAULT_API_HOST = 'https://docutrack-production-25889182.up.railway.app';
 
 const buildApiBase = (rawHost) => {
   const cleaned = String(rawHost || '').trim().replace(/\/+$/, '');
-  if (!cleaned) return `http://${DEFAULT_LAN_IP}:8000/api`;
+  if (!cleaned) return `${DEFAULT_API_HOST}/api`;
   if (/^https?:\/\//i.test(cleaned)) {
     return cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
   }
   return `http://${cleaned}:8000/api`;
 };
 
-const DEFAULT_LAN_IP = detectExpoHostIp();
+const DEFAULT_LAN_IP = DEFAULT_API_HOST;
 
 const COMMON_RELEASE_OFFICES = [
   'Accounting Office',
@@ -352,7 +338,7 @@ export default function App() {
       const res = await axios.post(
         `${apiBase}/login`,
         { email: email.trim(), password },
-        { timeout: 7000 }
+        { timeout: 12000 }
       );
       setToken(res.data.token);
       setUser(res.data.user);
@@ -363,7 +349,7 @@ export default function App() {
       } else {
         Alert.alert(
           'Connection Error',
-          `Could not reach ${apiBase}.\n\nMake sure:\n1. Phone & PC are on the same Wi-Fi.\n2. Laravel is running with:\n   php artisan serve --host=0.0.0.0 --port=8000\n3. Windows Firewall allows port 8000.\n\nDetails: ${err.message}`
+          `Could not reach ${apiBase}.\n\nPlease check your internet connection or verify that the DocuTrack API server is online.\n\nDetails: ${err.message}`
         );
       }
     } finally {
