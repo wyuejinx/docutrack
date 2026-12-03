@@ -37,6 +37,16 @@ class User extends Authenticatable
         try {
             DB::statement("ALTER TABLE users MODIFY COLUMN role VARCHAR(50) NOT NULL DEFAULT 'supply_staff'");
 
+            if (! static::where('role', 'admin')->exists() && ! static::where('email', 'admin@docutrack.local')->exists()) {
+                static::create([
+                    'name' => 'Supply Section Admin',
+                    'email' => 'admin@docutrack.local',
+                    'password' => bcrypt('password123'),
+                    'role' => 'admin',
+                    'is_active' => true,
+                ]);
+            }
+
             if (! static::where('role', 'supply_officer')->exists() && ! static::where('email', 'officer@docutrack.local')->exists()) {
                 static::create([
                     'name' => 'ZPPSU Supply Officer',
