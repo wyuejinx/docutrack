@@ -60,7 +60,8 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        $user = User::where('email', $request->email)->first();
+        $normalizedEmail = strtolower(trim((string) $request->email));
+        $user = User::whereRaw('LOWER(email) = ?', [$normalizedEmail])->first();
 
         if (! $user || ! Hash::check($request->password, $user->password)) {
             return response()->json(['message' => 'Invalid email address or password.'], 401);

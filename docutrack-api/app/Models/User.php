@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -36,12 +37,16 @@ class User extends Authenticatable
     {
         try {
             DB::statement("ALTER TABLE users MODIFY COLUMN role VARCHAR(50) NOT NULL DEFAULT 'supply_staff'");
+        } catch (\Throwable $e) {
+            // Safe to ignore if already VARCHAR(50) or non-MySQL driver
+        }
 
+        try {
             if (! static::where('role', 'admin')->exists() && ! static::where('email', 'admin@docutrack.local')->exists()) {
                 static::create([
                     'name' => 'Supply Section Admin',
                     'email' => 'admin@docutrack.local',
-                    'password' => bcrypt('password123'),
+                    'password' => Hash::make('password123'),
                     'role' => 'admin',
                     'is_active' => true,
                 ]);
@@ -51,7 +56,7 @@ class User extends Authenticatable
                 static::create([
                     'name' => 'ZPPSU Supply Officer',
                     'email' => 'officer@docutrack.local',
-                    'password' => bcrypt('password123'),
+                    'password' => Hash::make('password123'),
                     'role' => 'supply_officer',
                     'is_active' => false, // Pending Admin Verification/Approval
                 ]);
@@ -61,7 +66,7 @@ class User extends Authenticatable
                 static::create([
                     'name' => 'ZPPSU Supply Staff',
                     'email' => 'staff@docutrack.local',
-                    'password' => bcrypt('password123'),
+                    'password' => Hash::make('password123'),
                     'role' => 'supply_staff',
                     'is_active' => false, // Pending Admin Verification/Approval
                 ]);

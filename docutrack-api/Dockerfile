@@ -28,5 +28,5 @@ RUN composer dump-autoload --optimize --no-dev \
 
 EXPOSE 8000
 
-# Clear any cached config, run migrations safely, and bind to Railway's PORT
-CMD ["sh", "-c", "php artisan config:clear && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
+# Clear any cached config, run migrations, ensure default accounts, and bind to Railway's PORT
+CMD ["sh", "-c", "php artisan config:clear && php artisan migrate --force && php artisan docutrack:ensure-accounts && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
