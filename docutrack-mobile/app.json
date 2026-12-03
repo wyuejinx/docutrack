@@ -24,6 +24,11 @@
     },
     "web": {
       "favicon": "./assets/zppsu-logo.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "2c7be3a5-76be-46a6-bea0-7a62a7099423"
+      }
     }
   }
 }

@@ -2,8 +2,11 @@ import { useState, useEffect, useRef } from 'react';
 import {
   Search, Box, ShieldCheck, ClipboardList, BarChart3,
   Database, ArrowRight, CheckCircle2, FolderOpen, ChevronRight,
-  Users, UserCheck, Eye, Sun, Moon, FileText, Lock, Menu, X
+  Users, UserCheck, Eye, Sun, Moon, FileText, Lock, Menu, X,
+  Smartphone, Download
 } from 'lucide-react';
+
+const ANDROID_APK_URL = 'https://expo.dev/accounts/wyuejinx/projects/docutrack-mobile/builds/df8ea25e-d6d6-4ecd-998c-a7730a000739';
 
 const SAMPLE_RECORDS = [
   {
@@ -155,6 +158,17 @@ export default function LandingPage({
 
           {/* Right Actions */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <a
+              href={ANDROID_APK_URL}
+              target="_blank"
+              rel="noreferrer"
+              title="Download ZPPSU DocuTrack Android App (.apk)"
+              aria-label="Download Android App"
+              className="hover-btn inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-lg bg-[#380202] hover:bg-[#2a0101] text-amber-300 border border-amber-500/35 text-xs font-bold cursor-pointer"
+            >
+              <Smartphone size={15} />
+              <span className="hidden md:inline">Android App</span>
+            </a>
             <button
               type="button"
               onClick={onToggleDarkMode}
@@ -240,6 +254,16 @@ export default function LandingPage({
                 <ArrowRight size={13} strokeWidth={2.5} />
               </button>
             </div>
+            <a
+              href={ANDROID_APK_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setMobileNavOpen(false)}
+              className="w-full py-2.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-600 text-white border border-emerald-400/40 text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shadow-xs sm:hidden"
+            >
+              <Smartphone size={14} />
+              <span>Download Android App (.apk)</span>
+            </a>
           </div>
         )}
       </header>
@@ -315,6 +339,15 @@ export default function LandingPage({
               >
                 Request Role Account
               </button>
+              <a
+                href={ANDROID_APK_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="hover-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-500 text-white border border-emerald-300/40 px-5 py-2.5 sm:py-3 rounded-xl text-sm font-bold shadow-md backdrop-blur-xs cursor-pointer"
+              >
+                <Download size={15} />
+                <span>Download Android App</span>
+              </a>
             </div>
 
             {/* Quick Capability Strip */}
