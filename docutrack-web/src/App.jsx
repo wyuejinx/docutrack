@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import LandingPage from './components/LandingPage';
 
-const API_BASE = '/api';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
 
 const COMMON_RELEASE_OFFICES = [
   'Accounting Office',
