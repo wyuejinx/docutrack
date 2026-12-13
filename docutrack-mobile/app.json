@@ -2,7 +2,7 @@
   "expo": {
     "name": "ZPPSU DocuTrack",
     "slug": "docutrack-mobile",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/zppsu-logo.png",
     "userInterfaceStyle": "light",
@@ -17,6 +17,7 @@
     },
     "android": {
       "package": "edu.zppsu.docutrack",
+      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#5c0606",
         "foregroundImage": "./assets/zppsu-logo.png"

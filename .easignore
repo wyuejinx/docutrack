@@ -1,0 +1,32 @@
+# Exclude backend and web folders from mobile EAS builds
+docutrack-api/
+docutrack-web/
+
+# Dependencies & build caches
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.git/
+
+# Native & credentials
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Logs & local env
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+.env*.local
+*.tsbuildinfo
+docutrack-mobile/ios/
+docutrack-mobile/android/

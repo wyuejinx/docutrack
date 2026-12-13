@@ -6,7 +6,7 @@ import {
   Smartphone, Download
 } from 'lucide-react';
 
-const ANDROID_APK_URL = 'https://expo.dev/accounts/wyuejinx/projects/docutrack-mobile/builds/df8ea25e-d6d6-4ecd-998c-a7730a000739';
+const ANDROID_APK_URL = 'https://expo.dev/accounts/wyuejinx/projects/docutrack-mobile/builds/85d37487-9510-4c44-b8e2-59504240bed4';
 
 const SAMPLE_RECORDS = [
   {
