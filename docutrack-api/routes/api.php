@@ -45,7 +45,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/backup/restore', [BackupController::class, 'restore']);
 
     // Supply Head User Accounts & Role Verification/Approval
-    Route::apiResource('users', UserController::class);
+    Route::apiResource('users', UserController::class)->except(['show']);
 
     // General System Settings
     Route::get('/settings', [SettingController::class, 'index']);

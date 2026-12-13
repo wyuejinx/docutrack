@@ -41,6 +41,11 @@ return new class extends Migration
             if ($driver === 'mysql' || $driver === 'mariadb') {
                 DB::statement("ALTER TABLE documents MODIFY COLUMN physical_status VARCHAR(30) NOT NULL DEFAULT 'in_archive'");
                 DB::statement("ALTER TABLE documents MODIFY COLUMN folder_no VARCHAR(255) NOT NULL DEFAULT ''");
+            } else {
+                Schema::table('documents', function (Blueprint $table) {
+                    $table->string('physical_status', 30)->default('on_desk')->change();
+                    $table->string('folder_no', 255)->default('')->change();
+                });
             }
         }
 
@@ -48,6 +53,10 @@ return new class extends Migration
             $driver = DB::getDriverName();
             if ($driver === 'mysql' || $driver === 'mariadb') {
                 DB::statement("ALTER TABLE retrieval_logs MODIFY COLUMN action VARCHAR(30) NOT NULL");
+            } else {
+                Schema::table('retrieval_logs', function (Blueprint $table) {
+                    $table->string('action', 30)->change();
+                });
             }
         }
     }

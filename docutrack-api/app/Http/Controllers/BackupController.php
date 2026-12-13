@@ -130,7 +130,7 @@ class BackupController extends Controller
 
         $restoredCounts = [];
 
-        DB::statement('SET FOREIGN_KEY_CHECKS=0');
+        Schema::disableForeignKeyConstraints();
         try {
             DB::transaction(function () use ($tables, $currentAdminRow, &$restoredCounts) {
                 // 1. Restore core operational tables from the backup snapshot
@@ -301,7 +301,7 @@ class BackupController extends Controller
                 }
             });
         } finally {
-            DB::statement('SET FOREIGN_KEY_CHECKS=1');
+            Schema::enableForeignKeyConstraints();
         }
 
         $freshAdmin = User::find($currentAdmin->id) ?? $currentAdmin;
