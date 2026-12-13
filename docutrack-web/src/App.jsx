@@ -3,7 +3,7 @@ import axios from 'axios';
 import {
   Search, Plus, Box, CheckCircle2, Clock, LogOut,
   ArrowRightLeft, FileText, Building2, Calendar,
-  Eye, X, ChevronRight, FolderOpen, Pencil, Trash2, Users,
+  Eye, EyeOff, X, ChevronRight, FolderOpen, Pencil, Trash2, Users,
   UserCheck, UserPlus, ShieldCheck, Sun, Moon, Bell, HelpCircle,
   Database, HardDrive, CheckCheck, BookOpen, Keyboard, Info,
   AlertTriangle, Settings, RotateCcw, Save, Sliders, Lock, ArrowLeft,
@@ -202,6 +202,7 @@ export default function App() {
   const [authMode, setAuthMode] = useState('login'); // 'login' | 'register'
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [regForm, setRegForm] = useState({
     name: '',
     email: '',
@@ -2171,13 +2172,24 @@ export default function App() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-stone-300 mb-1">Password</label>
-                  <input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full border border-slate-300 dark:border-stone-600 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 dark:text-stone-100 bg-white dark:bg-[#151212] focus:outline-none focus:ring-2 focus:ring-[#7a0000] dark:focus:ring-amber-500 focus:border-[#7a0000]"
-                    required
-                  />
+                  <div className="relative">
+                    <input
+                      type={showLoginPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="w-full border border-slate-300 dark:border-stone-600 rounded-lg pl-3.5 pr-10 py-2.5 text-sm text-slate-900 dark:text-stone-100 bg-white dark:bg-[#151212] focus:outline-none focus:ring-2 focus:ring-[#7a0000] dark:focus:ring-amber-500 focus:border-[#7a0000]"
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowLoginPassword((prev) => !prev)}
+                      aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
+                      title={showLoginPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 dark:text-stone-400 dark:hover:text-stone-200 transition cursor-pointer"
+                    >
+                      {showLoginPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                    </button>
+                  </div>
                 </div>
 
                 <button
